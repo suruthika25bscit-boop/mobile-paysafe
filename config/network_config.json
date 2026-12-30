@@ -1,0 +1,22 @@
+{
+  "port": 8080,
+  "bind_address": "0.0.0.0",
+  "profiles": {
+    "localhost": {
+      "url": "http://127.0.0.1:8080",
+      "notes": "Use for Windows desktop, web, or local API testing."
+    },
+    "android_emulator": {
+      "url": "http://10.0.2.2:8080",
+      "notes": "Use from Android Studio Emulator to reach host machine localhost."
+    },
+    "lan_wifi": {
+      "url": "http://192.168.1.100:8080",
+      "notes": "Replace 192.168.1.100 with your PC IPv4 address from ipconfig; allow TCP port 8080 in Windows Firewall."
+    },
+    "internet_tunnel": {
+      "url": "https://your-tunnel-subdomain.ngrok-free.app",
+      "notes": "Expose local port 8080 via ngrok / Cloudflare Tunnel / reverse proxy with TLS for external devices."
+    }
+  }
+}
