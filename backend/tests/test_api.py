@@ -81,9 +81,10 @@ def main():
 
             # 6. Quiz questions & submit & history
             st, qs = req("GET", "/api/quiz/questions")
-            assert st == 200 and len(qs["questions"]) >= 5
-            st, qres = req("POST", "/api/quiz/submit", {"answers": [1, 1, 1, 1, 1]}, token=token)
-            assert st == 200 and qres["score"] == 5 and qres["percentage"] == 100, (st, qres)
+            assert st == 200 and len(qs["questions"]) >= 8
+            correct_answers = [q["correct_index"] for q in qs["questions"]]
+            st, qres = req("POST", "/api/quiz/submit", {"answers": correct_answers}, token=token)
+            assert st == 200 and qres["score"] == len(correct_answers) and qres["percentage"] == 100, (st, qres)
             st, qhist = req("GET", "/api/quiz/history", token=token)
             assert st == 200 and len(qhist["history"]) == 1
 

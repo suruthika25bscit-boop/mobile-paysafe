@@ -212,7 +212,23 @@ private:
                  'SMS அல்லது WhatsApp வழியாக வரும் அறியாத இணைப்புகளைத் திறக்காதீர்கள்.',
                  'Phishing links mimic bank portals or courier tracking pages and trick users into authorizing UPI mandates or card payments.',
                  'போலி வங்கி அல்லது கூரியர் இணைப்புகள் மூலம் உங்கள் கணக்கிலிருந்து பணம் திருடப்படலாம்.',
-                 'medium', 0);
+                 'medium', 0),
+                ('UPI Limits',
+                 'Set Daily Transaction Limits in Your Bank App',
+                 'வங்கி செயலியில் தினசரி பரிவர்த்தனை வரம்பை அமைக்கவும்',
+                 'Lower your daily UPI limit to reduce risk if your phone or credentials are ever compromised.',
+                 'தினசரி UPI வரம்பைக் குறைப்பது எதிர்பாராத இழப்பைத் தடுக்க உதவும்.',
+                 'Most banking apps let you cap per-transaction and daily UPI limits. Keep a practical limit and raise it only when needed.',
+                 'உங்கள் வங்கி செயலியில் தினசரி மற்றும் ஒரு முறை அனுப்பும் வரம்பை தேவைக்கேற்ப குறைத்து வைக்கவும்.',
+                 'info', 0),
+                ('AutoPay',
+                 'Review Active UPI Mandates Regularly',
+                 'செயலில் உள்ள UPI AutoPay அனுமதிகளைச் சரிபார்க்கவும்',
+                 'Cancel unused subscription mandates so recurring debits do not catch you off guard.',
+                 'பயன்படுத்தாத சந்தா AutoPay அனுமதிகளை உடனே ரத்து செய்யவும்.',
+                 'Check the Mandates / AutoPay section in your UPI app monthly and revoke any unfamiliar or expired recurring permissions.',
+                 'மாதம் ஒருமுறை உங்கள் UPI செயலியில் AutoPay பகுதியைச் சரிபார்த்து தேவையற்றதை நீக்கவும்.',
+                 'high', 0);
             )SQL");
         }
 
@@ -242,7 +258,23 @@ private:
                  'பழைய QR மீது ஒட்டப்பட்ட ஸ்டிக்கர் அல்லது வேறு நபரின் பெயர் தோன்றும்.',
                  'Use PaySafe QR Scanner to inspect the VPA and confirm the payee name aloud with the merchant.',
                  'PaySafe QR ஸ்கேனர் மூலம் VPA மற்றும் பெயரைச் சரிபார்த்து கடைக்காரரிடம் உறுதிப்படுத்தவும்.',
-                 'high');
+                 'high'),
+                ('SIM Swap',
+                 'Fake Telecom / eSIM Upgrade Fraud',
+                 'போலி சிம் / eSIM மேம்படுத்தல் மோசடி',
+                 'Caller warns your SIM will deactivate in 2 hours and asks for an SMS forwarding code or OTP.',
+                 '2 மணி நேரத்தில் சிம் முடங்கும் எனக் கூறி OTP அல்லது குறியீடு கேட்பார்கள்.',
+                 'Never dial *401* or share telecom OTPs. Visit your carrier store directly for SIM issues.',
+                 '*401* போன்ற குறியீடுகளை டயல் செய்யாதீர்கள்; OTP பகிர வேண்டாம்.',
+                 'critical'),
+                ('Parcel / Customs Scam',
+                 'Fake Courier & Digital Arrest Threat',
+                 'போலி கூரியர் & டிஜிட்டல் கைது மிரட்டல்',
+                 'Scammer pretends to be police or customs over video call and demands UPI transfer to clear a case.',
+                 'போலீஸ் அல்லது சுங்க அதிகாரி என வீடியோ காலில் மிரட்டி UPI பணம் கேட்பார்கள்.',
+                 'Law enforcement never demands money over UPI or video calls. Hang up and report on 1930.',
+                 'காவல்துறை ஒருபோதும் வீடியோ காலில் பணம் கேட்காது. உடனே 1930-ல் புகார் அளிக்கவும்.',
+                 'critical');
             )SQL");
         }
 
@@ -283,7 +315,28 @@ private:
                  '["பேட்டரி அளவு மட்டும்","பெறுநர் பெயர், VPA மற்றும் தொகை","வால்பேப்பர் நிறம்","புளூடூத் நிலை"]',
                  1,
                  'Always verify the payee name, VPA, and amount shown inside your UPI app before entering PIN.',
-                 'PIN உள்ளிடும் முன் பெறுநர் பெயர், VPA மற்றும் தொகையை எப்போதும் சரிபார்க்கவும்.');
+                 'PIN உள்ளிடும் முன் பெறுநர் பெயர், VPA மற்றும் தொகையை எப்போதும் சரிபார்க்கவும்.'),
+                ('What should you do if you receive an unexpected UPI Collect Request from an unknown ID?',
+                 'அறியாத நபரிடமிருந்து எதிர்பாராத UPI பணக் கோரிக்கை வந்தால் என்ன செய்ய வேண்டும்?',
+                 '["Approve it to see who it is","Decline and block the sender","Enter PIN to cancel","Forward to contacts"]',
+                 '["யார் எனப் பார்க்க ஏற்பேன்","நிராகரித்து தடுப்பேன்","ரத்து செய்ய PIN உள்ளிடுவேன்","பிறருக்கு அனுப்புவேன்"]',
+                 1,
+                 'Decline and block unexpected collect requests immediately.',
+                 'எதிர்பாராத பணக் கோரிக்கைகளை உடனே நிராகரித்துத் தடுக்கவும்.'),
+                ('Which portal is India''s official website to report cyber financial fraud?',
+                 'சைபர் நிதி மோசடியைப் புகாரளிக்க இந்தியாவின் அதிகாரப்பூர்வ தளம் எது?',
+                 '["cybercrime.gov.in","random-help.com","upi-refund-free.in","socialmedia.com"]',
+                 '["cybercrime.gov.in","random-help.com","upi-refund-free.in","socialmedia.com"]',
+                 0,
+                 'Always use the official government portal cybercrime.gov.in or call 1930.',
+                 'எப்போதும் அரசின் அதிகாரப்பூர்வ cybercrime.gov.in தளம் அல்லது 1930 எண்ணைப் பயன்படுத்தவும்.'),
+                ('If a scammer threatens "digital arrest" over a video call and asks for a UPI transfer, what is it?',
+                 'வீடியோ காலில் "டிஜிட்டல் கைது" என மிரட்டி UPI பணம் கேட்டால் அது என்ன?',
+                 '["A legal court order","A cyber scam — hang up and dial 1930","A bank KYC check","An RBI audit"]',
+                 '["சட்டப்பூர்வ நீதிமன்ற உத்தரவு","சைபர் மோசடி — அழைப்பைத் துண்டித்து 1930 அழைக்கவும்","வங்கி KYC சோதனை","RBI தணிக்கை"]',
+                 1,
+                 'Government agencies never conduct arrests or demand money over video calls.',
+                 'அரசு அமைப்புகள் ஒருபோதும் வீடியோ காலில் கைது செய்யவோ பணம் கேட்கவோ மாட்டாது.');
             )SQL");
         }
 

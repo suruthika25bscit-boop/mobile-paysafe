@@ -13,6 +13,7 @@ class QuizScreen extends StatefulWidget {
 
 class _QuizScreenState extends State<QuizScreen> {
   List<dynamic> _questions = [];
+  List<dynamic> _history = [];
   List<int> _selected = [];
   Map<String, dynamic>? _result;
   bool _loading = true;
@@ -24,11 +25,17 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   Future<void> _load() async {
+    final api = context.read<AppState>().api;
     try {
-      final qs = await context.read<AppState>().api.getQuizQuestions();
+      final qs = await api.getQuizQuestions();
+      List<dynamic> hist = [];
+      try {
+        hist = await api.getQuizHistory();
+      } catch (_) {}
       if (mounted) {
         setState(() {
           _questions = qs;
+          _history = hist;
           _selected = List.filled(qs.length, -1);
           _loading = false;
         });
@@ -43,8 +50,18 @@ class _QuizScreenState extends State<QuizScreen> {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please answer all questions.')));
       return;
     }
-    final res = await context.read<AppState>().api.submitQuiz(_selected);
-    setState(() => _result = res);
+    final api = context.read<AppState>().api;
+    final res = await api.submitQuiz(_selected);
+    List<dynamic> hist = _history;
+    try {
+      hist = await api.getQuizHistory();
+    } catch (_) {}
+    if (mounted) {
+      setState(() {
+        _result = res;
+        _history = hist;
+      });
+    }
   }
 
   @override
@@ -110,15 +127,43 @@ class _QuizScreenState extends State<QuizScreen> {
                   );
                 }),
                 if (_result == null)
-                  ElevatedButton(onPressed: _submit, child: const Text('Submit Quiz'))
+                  ElevatedButton(onPressed: _submit, child: Text(lang == 'ta' ? 'விடையைச் சமர்ப்பிக்கவும்' : 'Submit Quiz'))
                 else
                   ElevatedButton(
                     onPressed: () => setState(() {
                       _result = null;
                       _selected = List.filled(_questions.length, -1);
                     }),
-                    child: const Text('Retake Quiz'),
+                    child: Text(lang == 'ta' ? 'மீண்டும் முயற்சிக்கவும்' : 'Retake Quiz'),
                   ),
+                const SizedBox(height: 24),
+                Text(
+                  lang == 'ta' ? 'முந்தைய வினாடி வினா மதிப்பெண்கள்' : 'Past Quiz Score History',
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: AppTheme.textDark),
+                ),
+                const SizedBox(height: 8),
+                if (_history.isEmpty)
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Text(lang == 'ta' ? 'இதுவரை மதிப்பெண் வரலாறு இல்லை.' : 'No quiz attempts recorded yet.'),
+                    ),
+                  )
+                else
+                  ..._history.map((h) {
+                    final pct = h['percentage'] ?? 0;
+                    return Card(
+                      margin: const EdgeInsets.only(bottom: 8),
+                      child: ListTile(
+                        leading: CircleAvatar(
+                          backgroundColor: AppTheme.lightBlue,
+                          child: Text('$pct%', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppTheme.primaryBlue)),
+                        ),
+                        title: Text('Score: ${h['score']} / ${h['total']}'),
+                        subtitle: Text('${h['taken_at'] ?? ''}'),
+                      ),
+                    );
+                  }),
               ],
             ),
     );
