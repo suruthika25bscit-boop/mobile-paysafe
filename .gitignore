@@ -1,6 +1,8 @@
 backend/*.exe
 backend/*.db
 backend/*.o
+windows_app/
+apk/*.apk
 flutter_app/.dart_tool/
 flutter_app/build/
 flutter_app/.flutter-plugins

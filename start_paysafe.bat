@@ -35,16 +35,20 @@ for /f "tokens=2 delims=:" %%a in ('ipconfig ^| findstr /R /C:"IPv4 Address"') d
 )
 echo.
 
-where flutter >nul 2>nul
-if %ERRORLEVEL% equ 0 (
-    echo [3/3] Launching Flutter Application...
-    cd /d "%~dp0flutter_app"
-    flutter pub get
-    flutter run
+if exist "windows_app\paysafe.exe" (
+    echo [3/3] Launching PaySafe Windows Desktop App...
+    start "PaySafe App" "%~dp0windows_app\paysafe.exe"
 ) else (
-    echo [3/3] Flutter SDK not found in PATH.
-    echo       Backend is running! Opening health endpoint in browser...
-    start http://127.0.0.1:8080/api/health
+    where flutter >nul 2>nul
+    if !ERRORLEVEL! equ 0 (
+        echo [3/3] Launching Flutter Application...
+        cd /d "%~dp0flutter_app"
+        flutter pub get
+        flutter run
+    ) else (
+        echo [3/3] Backend is running! Opening health endpoint in browser...
+        start http://127.0.0.1:8080/api/health
+    )
 )
 
 endlocal
