@@ -63,32 +63,3 @@ jobs:
             Direct Android Release APK & Windows Desktop build for **PaySafe — UPI Safety Awareness & QR Verification**.
             Download `PaySafe-1.0.0.apk` or `PaySafe-Windows-1.0.0.zip` below.
           files: apk/PaySafe-1.0.0.apk
-
-  build-windows:
-    runs-on: windows-latest
-    needs: build-apk
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      - name: Generate Windows runner & build Release EXE
-        shell: pwsh
-        run: |
-          cd flutter_app
-          flutter create --platforms=windows --org com.paysafe --project-name paysafe .
-          flutter pub get
-          flutter build windows --release
-          Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "..\PaySafe-Windows-1.0.0.zip" -Force
-
-      - name: Attach Windows build to Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v1.0.0
-          files: PaySafe-Windows-1.0.0.zip
