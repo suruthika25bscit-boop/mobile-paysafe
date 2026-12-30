@@ -1,0 +1,65 @@
+name: Build PaySafe Release APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate Android runner & preserve Manifest
+        run: |
+          cp flutter_app/android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml
+          cd flutter_app
+          flutter create --platforms=android --org com.paysafe --project-name paysafe .
+          cp /tmp/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+
+      - name: Install dependencies & analyze
+        run: |
+          cd flutter_app
+          flutter pub get
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Build Release APK
+        run: |
+          cd flutter_app
+          flutter build apk --release
+          mkdir -p ../apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../apk/PaySafe-1.0.0.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PaySafe-1.0.0-apk
+          path: apk/PaySafe-1.0.0.apk
+
+      - name: Publish GitHub Release with Direct APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: PaySafe v1.0.0 Release
+          body: |
+            Direct Android Release APK for **PaySafe — UPI Safety Awareness & QR Verification**.
+            Download `PaySafe-1.0.0.apk` below.
+          files: apk/PaySafe-1.0.0.apk
