@@ -107,7 +107,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
                 borderRadius: BorderRadius.circular(16),
                 child: MobileScanner(
                   onDetect: (capture) {
-                    final code = capture.barcodes.firstOrNull?.rawValue;
+                    final code = capture.barcodes.isNotEmpty ? capture.barcodes.first.rawValue : null;
                     if (code != null) _analyzePayload(code);
                   },
                 ),
